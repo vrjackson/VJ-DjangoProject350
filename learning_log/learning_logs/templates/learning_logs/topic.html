@@ -5,8 +5,7 @@
 {% endblock page_header %}
 
 {% block content %}
-
-    <p>Entries:</p>
+    <p>{{ topic.num_entries }} Entries Found:</p>
       <p>
         <a href="{% url 'learning_logs:new_entry' topic.id %}">Add new entry</a>
       </p>
@@ -19,6 +18,9 @@
                     {{ entry.date_added|date:'M d, Y H:i' }}
                     <small><a href="{% url 'learning_logs:edit_entry' entry.id %}">
                         edit entry</a></small>
+                    <div style="text-align: right;">
+                        <small><a href="{% url 'learning_logs:delete_entry' entry.id %}">delete entry</a></small>
+                    </div>
                 </h4>
                 <!-- Card body with entry text -->
                 <div class="card-body">{{ entry.text|linebreaks }}</div>

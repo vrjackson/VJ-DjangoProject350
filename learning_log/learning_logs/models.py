@@ -7,7 +7,13 @@ class Topic(models.Model):
     text = models.CharField(max_length=200)
     date_added = models.DateTimeField(auto_now_add=True)
     owner = models.ForeignKey(User, on_delete=models.CASCADE)
-
+    status_choices = [
+        ("Private", "Private"),
+        ("Public1", "Can View"),
+        ("Public2", "Can Edit"),
+    ]
+    status = models.CharField(max_length=7, default="Private", choices= status_choices)
+    num_entries = models.IntegerField(default=0)
 
     def __str__(self):
         """Return a string representation of the model."""
